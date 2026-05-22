@@ -1,0 +1,167 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Light mode ─────────────────────────────────────────────────────────── */
+  :root {
+    --background: 0 0% 100%; /* Pure white */
+    --foreground: 0 0% 0%; /* Black text for contrast on white */
+    --card: 0 0% 100%; /* Pure white for cards */
+    --card-foreground: 0 0% 0%; /* Black text on cards */
+    --muted: 0 0% 96%; /* Very light gray for muted backgrounds */
+    --muted-foreground: 0 0% 40%; /* Darker gray for muted text */
+    --border: 0 0% 88%; /* Light gray borders */
+    --input: 0 0% 91%; /* Light gray input backgrounds */
+    --primary: 348 100% 50%; /* Keep primary color */
+    --primary-foreground: 0 0% 100%; /* White text on primary */
+    --ring: 348 100% 50%; /* Keep ring color */
+    --radius: 0.5rem;
+  }
+
+  /* ── Dark mode ──────────────────────────────────────────────────────────── */
+  .dark {
+    --background: 0 0% 100%; /* Force white even in dark mode */
+    --foreground: 0 0% 0%;
+    --card: 220 15% 14%;
+    --card-foreground: 210 20% 92%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 215 14% 55%;
+    --border: 220 15% 22%;
+    --input: 220 15% 18%;
+    --primary: 348 100% 55%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 348 100% 55%;
+    color-scheme: dark;
+  }
+
+  /* ── Admin dark theme scope ─────────────────────────────────────────────── */
+  .admin-theme {
+    --background: 222 25% 10%;
+    --foreground: 210 40% 96%;
+    --card: 222 25% 14%;
+    --card-foreground: 210 40% 96%;
+    --muted: 222 25% 18%;
+    --muted-foreground: 215 20% 55%;
+    --border: 222 25% 22%;
+    --input: 222 25% 18%;
+    --primary: 262 80% 65%;
+    --primary-foreground: 0 0% 100%;
+    --ring: 262 80% 65%;
+    color-scheme: dark;
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: hsl(var(--muted)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--primary)); border-radius: 99px; opacity: 0.6; }
+::-webkit-scrollbar-thumb:hover { opacity: 1; }
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background: white !important;
+    color: hsl(var(--foreground));
+    min-height: 100vh;
+    transition: background 0.2s, color 0.2s;
+  }
+}
+
+/* ── Header ────────────────────────────────────────────────────────────────── */
+.site-header {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.08);
+  transition: background 0.2s;
+}
+
+.dark .site-header {
+  box-shadow: 0 1px 8px rgba(0,0,0,0.4);
+}
+
+/* Category nav bar */
+.category-nav {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dark .category-nav {
+  background: hsl(220 15% 13%);
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────────── */
+.site-footer {
+  background: #000000;
+  color: white;
+  border-top: 1px solid #333333;
+}
+
+.dark .site-footer {
+  background: hsl(220 15% 8%);
+}
+
+/* ── Glass ─────────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .glass {
+    background: hsl(var(--card) / 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+
+  .admin-theme .glass {
+    background: rgba(255,255,255,0.04);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, #e91e8c 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    transition: filter 0.15s;
+  }
+  .btn-primary:hover { filter: brightness(1.1); }
+
+  /* Shimmer skeleton */
+  .shimmer {
+    background: linear-gradient(90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--border)) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* Card hover lift */
+  .card-hover {
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+  .card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    border-color: hsl(var(--primary) / 0.4);
+  }
+  .dark .card-hover:hover {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+}
